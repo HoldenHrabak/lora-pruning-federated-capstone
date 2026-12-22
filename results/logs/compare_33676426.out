@@ -1,0 +1,126 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+===== --method knn =====
+k-NN with the untouched pretrained ViT: test acc 86.11
+{'method': 'knn', 'ratio': 0.0, 'targets': '-', 'epochs': 0, 'lr': '-', 'test_acc': '86.11', 'best_epoch_acc': '86.11', 'params_M': '85.9', 'params_pct': '100', 'trainable': 0, 'trainable_pct': '0.00', 'peak_mem_GB': '2.1', 'train_min': '0.4', 'imgs_per_s': '3242'}
+
+===== --method probe =====
+probe ratio=0.0 | trainable 76,900 of 85,875,556
+epoch 1: loss 0.368  test acc 86.93
+epoch 2: loss 0.316  test acc 88.20
+epoch 3: loss 0.234  test acc 88.63
+epoch 4: loss 0.302  test acc 88.78
+epoch 5: loss 0.226  test acc 88.81
+After merging/deleting: test acc 88.81 (should match the last epoch)
+{'method': 'probe', 'ratio': 0.0, 'targets': '-', 'epochs': 5, 'lr': 0.001, 'test_acc': '88.81', 'best_epoch_acc': '88.81', 'params_M': '85.9', 'params_pct': '100', 'trainable': 76900, 'trainable_pct': '0.09', 'peak_mem_GB': '1.8', 'train_min': '1.9', 'imgs_per_s': '3212'}
+
+===== --method full =====
+full ratio=0.0 | trainable 85,875,556 of 85,875,556
+epoch 1: loss 0.277  test acc 90.06
+epoch 2: loss 0.114  test acc 91.62
+epoch 3: loss 0.065  test acc 92.88
+epoch 4: loss 0.076  test acc 92.96
+epoch 5: loss 0.013  test acc 93.04
+After merging/deleting: test acc 93.04 (should match the last epoch)
+{'method': 'full', 'ratio': 0.0, 'targets': '-', 'epochs': 5, 'lr': 3e-05, 'test_acc': '93.04', 'best_epoch_acc': '93.04', 'params_M': '85.9', 'params_pct': '100', 'trainable': 85875556, 'trainable_pct': '100.00', 'peak_mem_GB': '10.2', 'train_min': '4.9', 'imgs_per_s': '3206'}
+
+===== --method lora =====
+lora ratio=0.0 | trainable 2,436,196 of 88,234,852
+epoch 1: loss 0.479  test acc 88.74
+epoch 2: loss 0.214  test acc 90.26
+epoch 3: loss 0.134  test acc 91.49
+epoch 4: loss 0.116  test acc 92.39
+epoch 5: loss 0.008  test acc 92.49
+After merging/deleting: test acc 92.46 (should match the last epoch)
+{'method': 'lora', 'ratio': 0.0, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '92.46', 'best_epoch_acc': '92.49', 'params_M': '85.9', 'params_pct': '100', 'trainable': 2436196, 'trainable_pct': '2.84', 'peak_mem_GB': '9.4', 'train_min': '5.7', 'imgs_per_s': '3201'}
+
+===== --method magnitude --ratio 0.5 =====
+magnitude ratio=0.5 | trainable 1,551,460 of 44,850,532
+epoch 1: loss 2.210  test acc 42.33
+epoch 2: loss 1.533  test acc 57.81
+epoch 3: loss 0.888  test acc 65.19
+epoch 4: loss 0.701  test acc 68.09
+epoch 5: loss 0.416  test acc 68.70
+After merging/deleting: test acc 68.83 (should match the last epoch)
+{'method': 'magnitude', 'ratio': 0.5, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '68.83', 'best_epoch_acc': '68.70', 'params_M': '43.4', 'params_pct': '51', 'trainable': 1551460, 'trainable_pct': '1.81', 'peak_mem_GB': '6.2', 'train_min': '3.8', 'imgs_per_s': '4873'}
+
+===== --method loraprune --ratio 0.5 =====
+loraprune ratio=0.5 | trainable 2,436,196 of 88,234,852
+epoch 1: loss 0.546  test acc 86.37 | pruned 21%
+epoch 2: loss 0.415  test acc 83.32 | pruned 44%
+epoch 3: loss 0.208  test acc 85.96 | pruned 50%
+epoch 4: loss 0.166  test acc 87.84 | pruned 50%
+epoch 5: loss 0.057  test acc 88.29 | pruned 50%
+Heads kept per block: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+After merging/deleting: test acc 88.22 (should match the last epoch)
+{'method': 'loraprune', 'ratio': 0.5, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '88.22', 'best_epoch_acc': '88.29', 'params_M': '43.4', 'params_pct': '51', 'trainable': 2436196, 'trainable_pct': '2.84', 'peak_mem_GB': '9.4', 'train_min': '6.3', 'imgs_per_s': '4861'}
+
+===== --method slimllm --ratio 0.5 =====
+SlimLLM per-block ratios: [0.0, 0.22, 0.47, 0.55, 0.61, 0.71, 0.78, 0.75, 0.77, 0.78, 0.35, 0.0]
+Heads kept per block: [12, 9, 6, 5, 5, 3, 3, 3, 3, 3, 8, 12]
+slimllm ratio=0.5 | trainable 1,551,428 of 44,848,963
+epoch 1: loss 1.075  test acc 70.04
+epoch 2: loss 0.485  test acc 76.88
+epoch 3: loss 0.257  test acc 80.00
+epoch 4: loss 0.142  test acc 82.20
+epoch 5: loss 0.032  test acc 82.12
+After merging/deleting: test acc 82.06 (should match the last epoch)
+{'method': 'slimllm', 'ratio': 0.5, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '82.06', 'best_epoch_acc': '82.20', 'params_M': '43.4', 'params_pct': '51', 'trainable': 1551428, 'trainable_pct': '1.81', 'peak_mem_GB': '6.3', 'train_min': '4.4', 'imgs_per_s': '3890'}
+
+===== --method lora --targets qkv =====
+lora ratio=0.0 | trainable 666,724 of 86,465,380
+epoch 1: loss 0.309  test acc 90.57
+epoch 2: loss 0.264  test acc 91.52
+epoch 3: loss 0.078  test acc 92.16
+epoch 4: loss 0.093  test acc 92.79
+epoch 5: loss 0.015  test acc 92.57
+After merging/deleting: test acc 92.53 (should match the last epoch)
+{'method': 'lora', 'ratio': 0.0, 'targets': 'qkv', 'epochs': 5, 'lr': 0.001, 'test_acc': '92.53', 'best_epoch_acc': '92.79', 'params_M': '85.9', 'params_pct': '100', 'trainable': 666724, 'trainable_pct': '0.78', 'peak_mem_GB': '7.0', 'train_min': '4.3', 'imgs_per_s': '3205'}
+
+===== --method magnitude --ratio 0.3 =====
+magnitude ratio=0.3 | trainable 1,885,540 of 61,232,428
+epoch 1: loss 0.884  test acc 73.94
+epoch 2: loss 0.613  test acc 80.08
+epoch 3: loss 0.232  test acc 84.19
+epoch 4: loss 0.134  test acc 85.65
+epoch 5: loss 0.044  test acc 86.11
+After merging/deleting: test acc 86.16 (should match the last epoch)
+{'method': 'magnitude', 'ratio': 0.3, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '86.16', 'best_epoch_acc': '86.11', 'params_M': '59.4', 'params_pct': '69', 'trainable': 1885540, 'trainable_pct': '2.20', 'peak_mem_GB': '7.4', 'train_min': '5.1', 'imgs_per_s': '3352'}
+
+===== --method loraprune --ratio 0.3 =====
+loraprune ratio=0.3 | trainable 2,436,196 of 88,234,852
+epoch 1: loss 0.544  test acc 87.09 | pruned 13%
+epoch 2: loss 0.284  test acc 88.43 | pruned 26%
+epoch 3: loss 0.200  test acc 89.16 | pruned 30%
+epoch 4: loss 0.133  test acc 90.29 | pruned 30%
+epoch 5: loss 0.016  test acc 90.53 | pruned 30%
+Heads kept per block: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+After merging/deleting: test acc 90.53 (should match the last epoch)
+{'method': 'loraprune', 'ratio': 0.3, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '90.53', 'best_epoch_acc': '90.53', 'params_M': '59.4', 'params_pct': '69', 'trainable': 2436196, 'trainable_pct': '2.84', 'peak_mem_GB': '9.4', 'train_min': '6.3', 'imgs_per_s': '3360'}
+
+===== --method slimllm --ratio 0.3 =====
+SlimLLM per-block ratios: [0.0, 0.1, 0.26, 0.31, 0.36, 0.44, 0.49, 0.47, 0.49, 0.5, 0.18, 0.0]
+Heads kept per block: [12, 11, 9, 8, 8, 7, 6, 6, 6, 6, 10, 12]
+slimllm ratio=0.3 | trainable 1,906,148 of 62,243,184
+epoch 1: loss 0.538  test acc 82.03
+epoch 2: loss 0.242  test acc 85.41
+epoch 3: loss 0.124  test acc 86.96
+epoch 4: loss 0.043  test acc 88.65
+epoch 5: loss 0.007  test acc 88.65
+After merging/deleting: test acc 88.64 (should match the last epoch)
+{'method': 'slimllm', 'ratio': 0.3, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '88.64', 'best_epoch_acc': '88.65', 'params_M': '60.4', 'params_pct': '70', 'trainable': 1906148, 'trainable_pct': '2.22', 'peak_mem_GB': '7.6', 'train_min': '5.1', 'imgs_per_s': '3399'}
+
+===== results =====
+method,ratio,targets,epochs,lr,test_acc,best_epoch_acc,params_M,params_pct,trainable,trainable_pct,peak_mem_GB,train_min,imgs_per_s
+knn,0.0,-,0,-,86.11,86.11,85.9,100,0,0.00,2.1,0.4,3242
+probe,0.0,-,5,0.001,88.81,88.81,85.9,100,76900,0.09,1.8,1.9,3212
+full,0.0,-,5,3e-05,93.04,93.04,85.9,100,85875556,100.00,10.2,4.9,3206
+lora,0.0,"qkv,proj,fc1,fc2",5,0.001,92.46,92.49,85.9,100,2436196,2.84,9.4,5.7,3201
+magnitude,0.5,"qkv,proj,fc1,fc2",5,0.001,68.83,68.70,43.4,51,1551460,1.81,6.2,3.8,4873
+loraprune,0.5,"qkv,proj,fc1,fc2",5,0.001,88.22,88.29,43.4,51,2436196,2.84,9.4,6.3,4861
+slimllm,0.5,"qkv,proj,fc1,fc2",5,0.001,82.06,82.20,43.4,51,1551428,1.81,6.3,4.4,3890
+lora,0.0,qkv,5,0.001,92.53,92.79,85.9,100,666724,0.78,7.0,4.3,3205
+magnitude,0.3,"qkv,proj,fc1,fc2",5,0.001,86.16,86.11,59.4,69,1885540,2.20,7.4,5.1,3352
+loraprune,0.3,"qkv,proj,fc1,fc2",5,0.001,90.53,90.53,59.4,69,2436196,2.84,9.4,6.3,3360
+slimllm,0.3,"qkv,proj,fc1,fc2",5,0.001,88.64,88.65,60.4,70,1906148,2.22,7.6,5.1,3399

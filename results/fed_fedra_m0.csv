@@ -1,0 +1,2 @@
+method,prune,ratio,rounds,local_epochs,lr,avg_acc,clipart,infograph,painting,quickdraw,real,sketch,params_M,params_pct,client_params_M,trainable,MB_up_per_client,total_GB_sent,client_mem_GB,min_per_round,imgs_per_s
+fedra,none,0.0,50,1,0.01,68.65,83.03,54.17,77.59,44.69,83.22,69.21,85.9,100,88/74/59/45/30/23,2436196,9.7,3.57,9.4/7.9/6.5/5.1/3.7/3.0,1.5,3163

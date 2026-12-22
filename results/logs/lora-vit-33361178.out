@@ -1,0 +1,48 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+device=cuda  bf16=True  trainable=666,724  r=16  alpha=32  lr=0.001  batch=128  steps=1950
+epoch 1  step 50/1950  loss 0.362
+epoch 1  step 100/1950  loss 0.394
+epoch 1  step 150/1950  loss 0.230
+epoch 1  step 200/1950  loss 0.480
+epoch 1  step 250/1950  loss 0.425
+epoch 1  step 300/1950  loss 0.383
+epoch 1  step 350/1950  loss 0.393
+== epoch 1 done in 0.9 min | test accuracy 90.62%
+epoch 2  step 400/1950  loss 0.145
+epoch 2  step 450/1950  loss 0.207
+epoch 2  step 500/1950  loss 0.220
+epoch 2  step 550/1950  loss 0.200
+epoch 2  step 600/1950  loss 0.197
+epoch 2  step 650/1950  loss 0.064
+epoch 2  step 700/1950  loss 0.268
+epoch 2  step 750/1950  loss 0.208
+== epoch 2 done in 0.9 min | test accuracy 91.88%
+epoch 3  step 800/1950  loss 0.092
+epoch 3  step 850/1950  loss 0.145
+epoch 3  step 900/1950  loss 0.063
+epoch 3  step 950/1950  loss 0.046
+epoch 3  step 1000/1950  loss 0.113
+epoch 3  step 1050/1950  loss 0.062
+epoch 3  step 1100/1950  loss 0.109
+epoch 3  step 1150/1950  loss 0.138
+== epoch 3 done in 0.9 min | test accuracy 92.12%
+epoch 4  step 1200/1950  loss 0.060
+epoch 4  step 1250/1950  loss 0.029
+epoch 4  step 1300/1950  loss 0.033
+epoch 4  step 1350/1950  loss 0.055
+epoch 4  step 1400/1950  loss 0.020
+epoch 4  step 1450/1950  loss 0.024
+epoch 4  step 1500/1950  loss 0.017
+epoch 4  step 1550/1950  loss 0.038
+== epoch 4 done in 0.9 min | test accuracy 92.58%
+epoch 5  step 1600/1950  loss 0.036
+epoch 5  step 1650/1950  loss 0.018
+epoch 5  step 1700/1950  loss 0.016
+epoch 5  step 1750/1950  loss 0.008
+epoch 5  step 1800/1950  loss 0.005
+epoch 5  step 1850/1950  loss 0.014
+epoch 5  step 1900/1950  loss 0.007
+epoch 5  step 1950/1950  loss 0.024
+== epoch 5 done in 0.9 min | test accuracy 92.41%
+Saved the trained A, B and head to lora_r16.pt

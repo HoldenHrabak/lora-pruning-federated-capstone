@@ -1,0 +1,63 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+===== fed.py --method fedra =====
+client clipart      8,556 training images
+client infograph    7,706 training images
+client painting    14,294 training images
+client quickdraw   35,000 training images
+client real        34,516 training images
+client sketch      11,060 training images
+fedra prune=none ratio=0.0 | trainable 2,436,196 of 88,234,852 | 9.7 MB per full upload
+round 1/50: loss 2.297  1.5 min
+round 2/50: loss 1.945  1.5 min
+round 3/50: loss 7.180  1.5 min
+round 4/50: loss 39.748  1.5 min
+round 5/50: loss nan  1.5 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 6/50: loss nan  1.4 min
+round 7/50: loss nan  1.4 min
+round 8/50: loss nan  1.4 min
+round 9/50: loss nan  1.4 min
+round 10/50: loss nan  1.5 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 11/50: loss nan  1.4 min
+round 12/50: loss nan  1.5 min
+round 13/50: loss nan  1.4 min
+round 14/50: loss nan  1.4 min
+round 15/50: loss nan  1.4 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 16/50: loss nan  1.4 min
+round 17/50: loss nan  1.4 min
+round 18/50: loss nan  1.4 min
+round 19/50: loss nan  1.4 min
+round 20/50: loss nan  1.5 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 21/50: loss nan  1.4 min
+round 22/50: loss nan  1.4 min
+round 23/50: loss nan  1.4 min
+round 24/50: loss nan  1.5 min
+round 25/50: loss nan  1.4 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 26/50: loss nan  1.5 min
+round 27/50: loss nan  1.4 min
+round 28/50: loss nan  1.4 min
+round 29/50: loss nan  1.4 min
+round 30/50: loss nan  1.4 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 31/50: loss nan  1.4 min
+round 32/50: loss nan  1.4 min
+round 33/50: loss nan  1.4 min
+round 34/50: loss nan  1.4 min
+round 35/50: loss nan  1.4 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 36/50: loss nan  1.4 min
+round 37/50: loss nan  1.4 min
+round 38/50: loss nan  1.4 min
+round 39/50: loss nan  1.4 min
+round 40/50: loss nan  1.4 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 41/50: loss nan  1.4 min
+round 42/50: loss nan  1.4 min
+round 43/50: loss nan  1.5 min
+round 44/50: loss nan  1.4 min
+round 45/50: loss nan  1.5 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+round 46/50: loss nan  1.4 min
+round 47/50: loss nan  1.5 min
+round 48/50: loss nan  1.4 min
+round 49/50: loss nan  1.4 min
+round 50/50: loss nan  1.4 min  test acc 0.2 0.8 0.6 1.0 0.8 0.4  | average 0.65
+After merging/deleting: average test acc 0.65 (should match the last round)
+{'method': 'fedra', 'prune': 'none', 'ratio': 0.0, 'rounds': 50, 'local_epochs': 1, 'lr': 0.01, 'avg_acc': '0.65', 'params_M': '85.9', 'params_pct': '100', 'client_params_M': '88/74/59/45/30/23', 'trainable': 2436196, 'MB_up_per_client': '9.7', 'total_GB_sent': '3.57', 'client_mem_GB': '9.4/8.0/6.5/5.1/3.7/3.0', 'min_per_round': '1.4', 'imgs_per_s': '3699', 'clipart': '0.24', 'infograph': '0.81', 'painting': '0.65', 'quickdraw': '1.00', 'real': '0.79', 'sketch': '0.40'}

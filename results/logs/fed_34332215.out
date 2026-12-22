@@ -1,0 +1,63 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+===== fed.py --method fedlora --momentum 0 --out fed_momentum0.csv =====
+client clipart      8,556 training images
+client infograph    7,706 training images
+client painting    14,294 training images
+client quickdraw   35,000 training images
+client real        34,516 training images
+client sketch      11,060 training images
+fedlora prune=none ratio=0.0 | trainable 2,436,196 of 88,234,852 | 9.7 MB per full upload
+round 1/50: loss 1.884  2.4 min
+round 2/50: loss 1.093  2.4 min
+round 3/50: loss 0.941  2.4 min
+round 4/50: loss 0.833  2.4 min
+round 5/50: loss 0.776  2.4 min  test acc 78.5 44.4 73.6 64.9 89.5 71.6  | average 70.42
+round 6/50: loss 0.685  2.4 min
+round 7/50: loss 0.797  2.4 min
+round 8/50: loss 0.668  2.4 min
+round 9/50: loss 0.736  2.4 min
+round 10/50: loss 0.723  2.4 min  test acc 82.4 47.6 77.2 71.0 91.2 75.4  | average 74.12
+round 11/50: loss 0.673  2.4 min
+round 12/50: loss 0.663  2.4 min
+round 13/50: loss 0.674  2.4 min
+round 14/50: loss 0.618  2.4 min
+round 15/50: loss 0.616  2.4 min  test acc 83.1 50.3 78.3 73.7 91.6 75.6  | average 75.43
+round 16/50: loss 0.568  2.4 min
+round 17/50: loss 0.544  2.4 min
+round 18/50: loss 0.638  2.4 min
+round 19/50: loss 0.692  2.4 min
+round 20/50: loss 0.655  2.4 min  test acc 83.8 51.1 79.2 75.1 91.8 76.7  | average 76.29
+round 21/50: loss 0.549  2.4 min
+round 22/50: loss 0.545  2.4 min
+round 23/50: loss 0.481  2.4 min
+round 24/50: loss 0.546  2.4 min
+round 25/50: loss 0.552  2.4 min  test acc 84.5 52.6 79.6 76.2 91.8 77.1  | average 76.97
+round 26/50: loss 0.618  2.4 min
+round 27/50: loss 0.512  2.4 min
+round 28/50: loss 0.575  2.4 min
+round 29/50: loss 0.553  2.4 min
+round 30/50: loss 0.534  2.4 min  test acc 84.5 53.3 79.9 76.8 91.8 77.8  | average 77.35
+round 31/50: loss 0.603  2.4 min
+round 32/50: loss 0.522  2.4 min
+round 33/50: loss 0.492  2.4 min
+round 34/50: loss 0.450  2.4 min
+round 35/50: loss 0.526  2.4 min  test acc 85.2 54.0 80.2 77.1 91.8 77.9  | average 77.69
+round 36/50: loss 0.490  2.4 min
+round 37/50: loss 0.450  2.4 min
+round 38/50: loss 0.552  2.4 min
+round 39/50: loss 0.455  2.4 min
+round 40/50: loss 0.411  2.4 min  test acc 85.0 54.2 79.9 77.5 91.8 78.3  | average 77.78
+round 41/50: loss 0.439  2.4 min
+round 42/50: loss 0.459  2.4 min
+round 43/50: loss 0.380  2.4 min
+round 44/50: loss 0.423  2.4 min
+round 45/50: loss 0.496  2.4 min  test acc 85.2 54.2 80.2 77.2 91.8 78.6  | average 77.88
+round 46/50: loss 0.402  2.4 min
+round 47/50: loss 0.458  2.4 min
+round 48/50: loss 0.462  2.4 min
+round 49/50: loss 0.393  2.4 min
+round 50/50: loss 0.412  2.4 min  test acc 85.0 54.8 80.3 77.3 91.8 79.0  | average 78.04
+After merging/deleting: average test acc 78.05 (should match the last round)
+{'method': 'fedlora', 'prune': 'none', 'ratio': 0.0, 'rounds': 50, 'local_epochs': 1, 'lr': 0.01, 'avg_acc': '78.05', 'params_M': '85.9', 'params_pct': '100', 'client_params_M': '88/88/88/88/88/88', 'trainable': 2436196, 'MB_up_per_client': '9.7', 'total_GB_sent': '5.85', 'client_mem_GB': '9.4/9.4/9.4/9.4/9.4/9.4', 'min_per_round': '2.4', 'imgs_per_s': '3167', 'clipart': '85.09', 'infograph': '54.76', 'painting': '80.37', 'quickdraw': '77.38', 'real': '91.77', 'sketch': '78.95'}

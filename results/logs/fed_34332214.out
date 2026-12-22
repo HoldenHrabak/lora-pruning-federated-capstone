@@ -1,0 +1,64 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+===== fed.py --method fedlora --prune loraprune --ratio 0.3 =====
+client clipart      8,556 training images
+client infograph    7,706 training images
+client painting    14,294 training images
+client quickdraw   35,000 training images
+client real        34,516 training images
+client sketch      11,060 training images
+fedlora prune=loraprune ratio=0.3 | trainable 2,436,196 of 88,234,852 | 9.7 MB per full upload
+round 1/50: loss 0.848  2.6 min  channels cut 0%
+round 2/50: loss 0.692  2.6 min  channels cut 0%
+round 3/50: loss 0.630  2.6 min  channels cut 0%
+round 4/50: loss 0.592  2.6 min  channels cut 0%
+round 5/50: loss 0.546  2.6 min  channels cut 0%  test acc 83.9 51.2 79.3 72.8 91.5 75.9  | average 75.80
+round 6/50: loss 0.467  2.7 min  channels cut 3%
+round 7/50: loss 0.576  2.7 min  channels cut 5%
+round 8/50: loss 0.492  2.7 min  channels cut 8%
+round 9/50: loss 0.517  2.7 min  channels cut 10%
+round 10/50: loss 0.504  2.7 min  channels cut 12%  test acc 85.1 51.7 79.8 75.2 91.5 77.0  | average 76.70
+round 11/50: loss 0.454  2.7 min  channels cut 14%
+round 12/50: loss 0.440  2.7 min  channels cut 16%
+round 13/50: loss 0.504  2.7 min  channels cut 18%
+round 14/50: loss 0.459  2.7 min  channels cut 19%
+round 15/50: loss 0.466  2.7 min  channels cut 21%  test acc 84.9 52.3 80.3 76.1 90.9 77.4  | average 76.98
+round 16/50: loss 0.390  2.7 min  channels cut 22%
+round 17/50: loss 0.473  2.7 min  channels cut 23%
+round 18/50: loss 0.474  2.7 min  channels cut 24%
+round 19/50: loss 0.519  2.7 min  channels cut 25%
+round 20/50: loss 0.452  2.7 min  channels cut 26%  test acc 84.7 52.0 79.5 76.1 90.7 77.3  | average 76.71
+round 21/50: loss 0.384  2.7 min  channels cut 27%
+round 22/50: loss 0.345  2.7 min  channels cut 27%
+round 23/50: loss 0.295  2.7 min  channels cut 28%
+round 24/50: loss 0.377  2.7 min  channels cut 28%
+round 25/50: loss 0.352  2.7 min  channels cut 29%  test acc 85.3 53.7 80.2 76.7 90.8 78.7  | average 77.58
+round 26/50: loss 0.378  2.7 min  channels cut 29%
+round 27/50: loss 0.339  2.6 min  channels cut 29%
+round 28/50: loss 0.452  2.7 min  channels cut 29%
+round 29/50: loss 0.408  2.6 min  channels cut 30%
+round 30/50: loss 0.395  2.7 min  channels cut 30%  test acc 84.3 51.8 78.9 76.5 90.4 77.1  | average 76.51
+round 31/50: loss 0.405  2.7 min  channels cut 30%
+round 32/50: loss 0.410  2.7 min  channels cut 30%
+round 33/50: loss 0.291  2.7 min  channels cut 30%
+round 34/50: loss 0.286  2.7 min  channels cut 30%
+round 35/50: loss 0.321  2.6 min  channels cut 30%  test acc 85.2 54.8 79.9 76.6 90.4 79.5  | average 77.73
+round 36/50: loss 0.332  2.6 min  channels cut 30%
+round 37/50: loss 0.237  2.6 min  channels cut 30%
+round 38/50: loss 0.278  2.6 min  channels cut 30%
+round 39/50: loss 0.226  2.6 min  channels cut 30%
+round 40/50: loss 0.212  2.6 min  channels cut 30%  test acc 85.6 56.1 79.9 77.0 90.4 80.3  | average 78.22
+round 41/50: loss 0.154  2.6 min  channels cut 30%
+round 42/50: loss 0.188  2.6 min  channels cut 30%
+round 43/50: loss 0.157  2.6 min  channels cut 30%
+round 44/50: loss 0.185  2.6 min  channels cut 30%
+round 45/50: loss 0.161  2.6 min  channels cut 30%  test acc 86.0 57.4 80.3 77.2 90.5 80.6  | average 78.66
+round 46/50: loss 0.198  2.6 min  channels cut 30%
+round 47/50: loss 0.180  2.6 min  channels cut 30%
+round 48/50: loss 0.179  2.6 min  channels cut 30%
+round 49/50: loss 0.133  2.6 min  channels cut 30%
+round 50/50: loss 0.135  2.6 min  channels cut 30%  test acc 86.0 58.0 80.4 77.4 90.4 81.1  | average 78.88
+Heads kept per block: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+After merging/deleting: average test acc 78.89 (should match the last round)
+{'method': 'fedlora', 'prune': 'loraprune', 'ratio': 0.3, 'rounds': 50, 'local_epochs': 1, 'lr': 0.01, 'avg_acc': '78.89', 'params_M': '59.4', 'params_pct': '69', 'client_params_M': '88/88/88/88/88/88', 'trainable': 2436196, 'MB_up_per_client': '9.7', 'total_GB_sent': '5.85', 'client_mem_GB': '9.4/9.4/9.4/9.4/9.4/9.4', 'min_per_round': '2.6', 'imgs_per_s': '3372', 'clipart': '86.00', 'infograph': '58.05', 'painting': '80.40', 'quickdraw': '77.41', 'real': '90.38', 'sketch': '81.10'}

@@ -1,0 +1,126 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+===== --method knn =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+k-NN with the untouched pretrained ViT: test acc 75.59
+{'method': 'knn', 'ratio': 0.0, 'targets': '-', 'epochs': 0, 'lr': '-', 'test_acc': '75.59', 'best_epoch_acc': '75.59', 'params_M': '85.9', 'params_pct': '100', 'trainable': 0, 'trainable_pct': '0.00', 'peak_mem_GB': '2.4', 'train_min': '2.3', 'imgs_per_s': '3197'}
+
+===== --method lora =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+lora ratio=0.0 | trainable 2,436,196 of 88,234,852
+epoch 1: loss 0.715  test acc 78.56
+epoch 2: loss 0.623  test acc 81.95
+epoch 3: loss 0.414  test acc 83.64
+epoch 4: loss 0.114  test acc 84.52
+epoch 5: loss 0.022  test acc 84.50
+After merging/deleting: test acc 84.51 (should match the last epoch)
+{'method': 'lora', 'ratio': 0.0, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '84.51', 'best_epoch_acc': '84.52', 'params_M': '85.9', 'params_pct': '100', 'trainable': 2436196, 'trainable_pct': '2.84', 'peak_mem_GB': '9.4', 'train_min': '14.3', 'imgs_per_s': '3154'}
+
+===== --method loraprune --ratio 0.3 =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+loraprune ratio=0.3 | trainable 2,436,196 of 88,234,852
+epoch 1: loss 0.778  test acc 76.91 | pruned 13%
+epoch 2: loss 0.715  test acc 79.06 | pruned 26%
+epoch 3: loss 0.567  test acc 81.14 | pruned 30%
+epoch 4: loss 0.263  test acc 82.73 | pruned 30%
+epoch 5: loss 0.052  test acc 82.99 | pruned 30%
+Heads kept per block: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+After merging/deleting: test acc 82.97 (should match the last epoch)
+{'method': 'loraprune', 'ratio': 0.3, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '82.97', 'best_epoch_acc': '82.99', 'params_M': '59.4', 'params_pct': '69', 'trainable': 2436196, 'trainable_pct': '2.84', 'peak_mem_GB': '9.4', 'train_min': '15.7', 'imgs_per_s': '3323'}
+
+===== --method slimllm --ratio 0.3 =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+SlimLLM per-block ratios: [0.0, 0.08, 0.3, 0.3, 0.38, 0.45, 0.48, 0.43, 0.46, 0.51, 0.2, 0.0]
+Heads kept per block: [12, 11, 8, 8, 7, 7, 6, 7, 6, 6, 10, 12]
+slimllm ratio=0.3 | trainable 1,902,116 of 62,045,426
+epoch 1: loss 1.271  test acc 73.78
+epoch 2: loss 0.941  test acc 76.30
+epoch 3: loss 0.581  test acc 79.86
+epoch 4: loss 0.186  test acc 81.25
+epoch 5: loss 0.111  test acc 81.24
+After merging/deleting: test acc 81.21 (should match the last epoch)
+{'method': 'slimllm', 'ratio': 0.3, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '81.21', 'best_epoch_acc': '81.25', 'params_M': '60.2', 'params_pct': '70', 'trainable': 1902116, 'trainable_pct': '2.21', 'peak_mem_GB': '7.6', 'train_min': '12.7', 'imgs_per_s': '3442'}
+
+===== --method magnitude --ratio 0.3 =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+magnitude ratio=0.3 | trainable 1,885,540 of 61,232,428
+epoch 1: loss 1.266  test acc 65.52
+epoch 2: loss 0.970  test acc 71.30
+epoch 3: loss 0.849  test acc 75.34
+epoch 4: loss 0.516  test acc 77.44
+epoch 5: loss 0.134  test acc 77.50
+After merging/deleting: test acc 77.53 (should match the last epoch)
+{'method': 'magnitude', 'ratio': 0.3, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '77.53', 'best_epoch_acc': '77.50', 'params_M': '59.4', 'params_pct': '69', 'trainable': 1885540, 'trainable_pct': '2.20', 'peak_mem_GB': '7.4', 'train_min': '13.0', 'imgs_per_s': '3321'}
+
+===== --method loraprune --ratio 0.5 =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+loraprune ratio=0.5 | trainable 2,436,196 of 88,234,852
+epoch 1: loss 0.982  test acc 74.85 | pruned 21%
+epoch 2: loss 0.823  test acc 75.36 | pruned 44%
+epoch 3: loss 0.741  test acc 77.39 | pruned 50%
+epoch 4: loss 0.508  test acc 79.90 | pruned 50%
+epoch 5: loss 0.134  test acc 80.22 | pruned 50%
+Heads kept per block: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+After merging/deleting: test acc 80.24 (should match the last epoch)
+{'method': 'loraprune', 'ratio': 0.5, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '80.24', 'best_epoch_acc': '80.22', 'params_M': '43.4', 'params_pct': '51', 'trainable': 2436196, 'trainable_pct': '2.84', 'peak_mem_GB': '9.4', 'train_min': '15.7', 'imgs_per_s': '4813'}
+
+===== --method slimllm --ratio 0.5 =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+SlimLLM per-block ratios: [0.0, 0.19, 0.53, 0.53, 0.63, 0.73, 0.76, 0.7, 0.74, 0.8, 0.39, 0.0]
+Heads kept per block: [12, 10, 6, 6, 4, 3, 3, 4, 3, 2, 7, 12]
+slimllm ratio=0.5 | trainable 1,551,460 of 44,850,532
+epoch 1: loss 1.400  test acc 64.32
+epoch 2: loss 1.201  test acc 69.86
+epoch 3: loss 0.761  test acc 74.25
+epoch 4: loss 0.438  test acc 76.59
+epoch 5: loss 0.434  test acc 76.49
+After merging/deleting: test acc 76.51 (should match the last epoch)
+{'method': 'slimllm', 'ratio': 0.5, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '76.51', 'best_epoch_acc': '76.59', 'params_M': '43.4', 'params_pct': '51', 'trainable': 1551460, 'trainable_pct': '1.81', 'peak_mem_GB': '6.3', 'train_min': '11.8', 'imgs_per_s': '3637'}
+
+===== --method magnitude --ratio 0.5 =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+magnitude ratio=0.5 | trainable 1,551,460 of 44,850,532
+epoch 1: loss 2.432  test acc 40.67
+epoch 2: loss 1.690  test acc 52.60
+epoch 3: loss 1.585  test acc 59.47
+epoch 4: loss 1.211  test acc 63.37
+epoch 5: loss 0.638  test acc 63.96
+After merging/deleting: test acc 63.94 (should match the last epoch)
+{'method': 'magnitude', 'ratio': 0.5, 'targets': 'qkv,proj,fc1,fc2', 'epochs': 5, 'lr': 0.001, 'test_acc': '63.94', 'best_epoch_acc': '63.96', 'params_M': '43.4', 'params_pct': '51', 'trainable': 1551460, 'trainable_pct': '1.81', 'peak_mem_GB': '6.2', 'train_min': '10.4', 'imgs_per_s': '4830'}
+
+===== --method probe =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+probe ratio=0.0 | trainable 76,900 of 85,875,556
+epoch 1: loss 1.036  test acc 75.20
+epoch 2: loss 0.790  test acc 76.78
+epoch 3: loss 0.953  test acc 77.61
+epoch 4: loss 0.761  test acc 78.20
+epoch 5: loss 0.435  test acc 78.34
+After merging/deleting: test acc 78.34 (should match the last epoch)
+{'method': 'probe', 'ratio': 0.0, 'targets': '-', 'epochs': 5, 'lr': 0.001, 'test_acc': '78.34', 'best_epoch_acc': '78.34', 'params_M': '85.9', 'params_pct': '100', 'trainable': 76900, 'trainable_pct': '0.09', 'peak_mem_GB': '1.8', 'train_min': '8.5', 'imgs_per_s': '3182'}
+
+===== --method full =====
+DomainNet (first 100 classes): 111,132 training images, 47,937 test images
+full ratio=0.0 | trainable 85,875,556 of 85,875,556
+epoch 1: loss 0.640  test acc 81.60
+epoch 2: loss 0.433  test acc 83.44
+epoch 3: loss 0.225  test acc 84.64
+epoch 4: loss 0.070  test acc 85.17
+epoch 5: loss 0.019  test acc 85.17
+After merging/deleting: test acc 85.17 (should match the last epoch)
+{'method': 'full', 'ratio': 0.0, 'targets': '-', 'epochs': 5, 'lr': 3e-05, 'test_acc': '85.17', 'best_epoch_acc': '85.17', 'params_M': '85.9', 'params_pct': '100', 'trainable': 85875556, 'trainable_pct': '100.00', 'peak_mem_GB': '10.2', 'train_min': '12.9', 'imgs_per_s': '3180'}
+
+===== results =====
+| method | ratio | targets | test_acc | params_M | params_pct | trainable_pct | peak_mem_GB | train_min | imgs_per_s |
+|---|---|---|---|---|---|---|---|---|---|
+| knn | 0.0 | - | 75.59 | 85.9 | 100 | 0.00 | 2.4 | 2.3 | 3197 |
+| lora | 0.0 | qkv,proj,fc1,fc2 | 84.51 | 85.9 | 100 | 2.84 | 9.4 | 14.3 | 3154 |
+| loraprune | 0.3 | qkv,proj,fc1,fc2 | 82.97 | 59.4 | 69 | 2.84 | 9.4 | 15.7 | 3323 |
+| slimllm | 0.3 | qkv,proj,fc1,fc2 | 81.21 | 60.2 | 70 | 2.21 | 7.6 | 12.7 | 3442 |
+| magnitude | 0.3 | qkv,proj,fc1,fc2 | 77.53 | 59.4 | 69 | 2.20 | 7.4 | 13.0 | 3321 |
+| loraprune | 0.5 | qkv,proj,fc1,fc2 | 80.24 | 43.4 | 51 | 2.84 | 9.4 | 15.7 | 4813 |
+| slimllm | 0.5 | qkv,proj,fc1,fc2 | 76.51 | 43.4 | 51 | 1.81 | 6.3 | 11.8 | 3637 |
+| magnitude | 0.5 | qkv,proj,fc1,fc2 | 63.94 | 43.4 | 51 | 1.81 | 6.2 | 10.4 | 4830 |
+| probe | 0.0 | - | 78.34 | 85.9 | 100 | 0.09 | 1.8 | 8.5 | 3182 |
+| full | 0.0 | - | 85.17 | 85.9 | 100 | 100.00 | 10.2 | 12.9 | 3180 |

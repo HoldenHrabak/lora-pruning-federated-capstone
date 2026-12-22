@@ -1,0 +1,15 @@
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+
+===== fed.py --method fedlora --rounds 2 --local-steps 50 --eval-every 1 --out debug.csv =====
+client clipart      8,556 training images
+client infograph    7,706 training images
+client painting    14,294 training images
+client quickdraw   35,000 training images
+client real        34,516 training images
+client sketch      11,060 training images
+fedlora prune=none ratio=0.0 | trainable 2,436,196 of 88,234,852 | 9.7 MB per full upload
+round 1/2: loss 1.069  1.0 min  test acc 68.9 41.0 66.5 35.1 85.0 63.4  | average 59.99
+round 2/2: loss 0.826  0.9 min  test acc 78.5 46.0 74.4 51.4 88.3 72.3  | average 68.47
+After merging/deleting: average test acc 68.52 (should match the last round)
+{'method': 'fedlora', 'prune': 'none', 'ratio': 0.0, 'rounds': 2, 'local_epochs': 1, 'lr': 0.01, 'avg_acc': '68.52', 'params_M': '85.9', 'params_pct': '100', 'client_params_M': '88/88/88/88/88/88', 'trainable': 2436196, 'MB_up_per_client': '9.7', 'total_GB_sent': '0.23', 'client_mem_GB': '9.4/9.4/9.4/9.4/9.4/9.4', 'min_per_round': '1.0', 'imgs_per_s': '3238', 'clipart': '78.54', 'infograph': '45.98', 'painting': '74.48', 'quickdraw': '51.43', 'real': '88.35', 'sketch': '72.34'}
