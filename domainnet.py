@@ -5,7 +5,7 @@ DomainNet has the same 345 object classes drawn in six styles ("domains"):
 clipart, infograph, painting, quickdraw, real (photos) and sketch.
 Both papers keep only the FIRST 100 classes (labels 0-99).
 
-Expected folder (what get_domainnet.sh leaves in /scratch/hhh58/domainnet):
+Expected folder (for example in /scratch/$USER/domainnet):
     clipart/aircraft_carrier/clipart_001_000005.jpg ...   the images
     clipart_train.txt, clipart_test.txt, ...                the official split lists
 Each line of a split list is:   clipart/aircraft_carrier/clipart_001_000005.jpg 0

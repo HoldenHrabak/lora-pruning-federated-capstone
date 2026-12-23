@@ -14,9 +14,9 @@
 #   sbatch fed.sbatch --method fedlora --prune slimllm   --ratio 0.3
 #   sbatch fed.sbatch --method fedlora --prune magnitude --ratio 0.3
 # Each run appends one row to fed_results.csv.
-source /scratch/hhh58/envs/lora/bin/activate
+source /scratch/$USER/envs/lora/bin/activate
 export HF_HUB_OFFLINE=1
 cd ~/lora_from_scratch
 nvidia-smi --query-gpu=name,memory.total --format=csv
 echo; echo "===== fed.py $* ====="
-python -u fed.py --data /scratch/hhh58/domainnet "$@"
+python -u fed.py --data /scratch/$USER/domainnet "$@"

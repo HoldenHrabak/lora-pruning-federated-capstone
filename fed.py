@@ -19,9 +19,9 @@ Here the six clients are simulated by a loop that trains one client after anothe
 
 Examples
   python fed.py --quick --method fedlora                         # CPU smoke test, fake data
-  python fed.py --method fedlora --data /scratch/hhh58/domainnet
-  python fed.py --method fedra   --data /scratch/hhh58/domainnet
-  python fed.py --method fedlora --prune loraprune --ratio 0.3 --data /scratch/hhh58/domainnet
+  python fed.py --method fedlora --data /scratch/$USER/domainnet
+  python fed.py --method fedra   --data /scratch/$USER/domainnet
+  python fed.py --method fedlora --prune loraprune --ratio 0.3 --data /scratch/$USER/domainnet
 
 Every run appends one row to fed_results.csv. All the LoRA and pruning code is imported
 from compare.py, so the federated runs use exactly the code behind the Oct 27 results.
@@ -226,7 +226,7 @@ def main():
     ap.add_argument("--alpha", type=float, default=32)
     ap.add_argument("--targets", default="qkv,proj,fc1,fc2", help="layers that get LoRA")
     ap.add_argument("--model", default="vit_base_patch16_224")
-    ap.add_argument("--data", default="/scratch/hhh58/domainnet")
+    ap.add_argument("--data", default=os.path.expandvars("/scratch/$USER/domainnet"))
     ap.add_argument("--calib", type=int, default=32, help="SlimLLM calibration images")
     ap.add_argument("--lam", type=float, default=0.5, help="FedLoRAPrune moving-average weight over rounds")
     ap.add_argument("--eval-every", type=int, default=5, help="test every N rounds (testing takes a while)")

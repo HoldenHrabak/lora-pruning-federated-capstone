@@ -9,7 +9,7 @@
 
 # Submit from the login node with:   sbatch train.sbatch
 
-source /scratch/hhh58/envs/lora/bin/activate   # activate the venv inside the batch file
+source /scratch/$USER/envs/lora/bin/activate   # activate the venv inside the batch file
 export HF_HUB_OFFLINE=1                        # use the ViT weights downloaded on the login node
 cd ~/lora_from_scratch
 nvidia-smi --query-gpu=name,memory.total --format=csv

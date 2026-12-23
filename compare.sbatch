@@ -8,7 +8,7 @@
 #SBATCH --output=compare_%j.out
 
 # Same environment as train.sbatch.
-source /scratch/hhh58/envs/lora/bin/activate
+source /scratch/$USER/envs/lora/bin/activate
 export HF_HUB_OFFLINE=1
 cd ~/lora_from_scratch
 nvidia-smi --query-gpu=name,memory.total --format=csv

@@ -22,7 +22,7 @@ Examples
   python compare.py --method loraprune --ratio 0.5
   python compare.py --quick --method slimllm --ratio 0.5   # 1-minute CPU smoke test, fake data
   python compare.py --table                                # print results.csv as a table
-  python compare.py --method lora --dataset domainnet --data /scratch/hhh58/domainnet --out results_domainnet.csv
+  python compare.py --method lora --dataset domainnet --data /scratch/$USER/domainnet --out results_domainnet.csv
 
 Every run appends one row to results.csv (or the file named by --out).
 """
@@ -518,7 +518,7 @@ def main():
     ap.add_argument("--model", default="vit_base_patch16_224")
     ap.add_argument("--data", default="data")
     ap.add_argument("--dataset", choices=["cifar100", "domainnet"], default="cifar100",
-                    help="domainnet needs --data /scratch/hhh58/domainnet")
+                    help="domainnet needs --data /scratch/$USER/domainnet")
     ap.add_argument("--calib", type=int, default=32, help="SlimLLM calibration images")
     ap.add_argument("--lam", type=float, default=0.9, help="LoRAPrune moving-average weight")
     ap.add_argument("--every", type=int, default=10, help="LoRAPrune: prune every N steps")

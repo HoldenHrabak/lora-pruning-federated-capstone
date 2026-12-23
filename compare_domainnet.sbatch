@@ -9,12 +9,12 @@
 
 # The Oct 27 comparison again, on DomainNet (first 100 classes, all six domains mixed,
 # one machine, NOT federated). Results go to results_domainnet.csv.
-source /scratch/hhh58/envs/lora/bin/activate
+source /scratch/$USER/envs/lora/bin/activate
 export HF_HUB_OFFLINE=1
 cd ~/lora_from_scratch
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
-run() { echo; echo "===== $* ====="; python -u compare.py --dataset domainnet --data /scratch/hhh58/domainnet --out results_domainnet.csv "$@"; }
+run() { echo; echo "===== $* ====="; python -u compare.py --dataset domainnet --data /scratch/$USER/domainnet --out results_domainnet.csv "$@"; }
 
 # Most important runs first, so a partial job still gives useful numbers.
 run --method knn                      # untouched pretrained ViT, no training

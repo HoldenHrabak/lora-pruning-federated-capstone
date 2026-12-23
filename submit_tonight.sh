@@ -2,7 +2,7 @@
 # Submits tonight's three jobs. Run it on the login node AFTER the download has finished:
 #     bash submit_tonight.sh
 # If the unzip job is still running, the three jobs wait for it automatically.
-D=/scratch/hhh58/domainnet
+D=/scratch/$USER/domainnet
 ID=$(squeue -u "$USER" -h -n unzip_dn -o %i | head -1)
 if [ -n "$ID" ]; then
   DEP="--dependency=afterok:$ID"

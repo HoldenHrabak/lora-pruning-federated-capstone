@@ -21,23 +21,42 @@ The project combines LoRA fine-tuning with structured pruning (removing whole at
 
 ## Main results (one seed)
 
-| Setting | LoRA | LoRAPrune 30% | SlimLLM 30% | Magnitude 30% |
+**CIFAR-100, one machine** (full fine-tuning: 93.04%)
+
+| LoRA target | Weights trained | Accuracy |
+|---|---|---|
+| `qkv` only | 0.78% | 92.53 |
+| `qkv`, `proj`, `fc1`, `fc2` | 2.84% | 92.46 |
+
+**Accuracy after structured pruning** (LoRA on `qkv`, `proj`, `fc1`, `fc2`)
+
+| Setting | No pruning | LoRAPrune | SlimLLM | Magnitude |
 |---|---|---|---|---|
-| CIFAR-100, one machine | 92.46 | 90.53 | 88.64 | 86.16 |
-| DomainNet, one machine (pooled) | 84.51 | 82.97 | 81.21 | 77.53 |
-| DomainNet, federated (6-style mean) | 80.40 | 78.89 | 75.29 | 67.76 |
+| CIFAR-100, 30% cut | 92.46 | 90.53 | 88.64 | 86.16 |
+| CIFAR-100, 50% cut | 92.46 | 88.22 | 82.06 | 68.83 |
+| DomainNet pooled, 30% cut | 84.51 | 82.97 | 81.21 | 77.53 |
+| DomainNet federated, 30% cut (6-style mean) | 80.40 | 78.89 | 75.29 | 67.76 |
 
-## Running on Monsoon
+FedRA-style federated run: 68.65% without momentum. The run with momentum 0.9 diverged.
 
-Code runs from `~/lora_from_scratch` with the venv at `/scratch/hhh58/envs/lora` and DomainNet at `/scratch/hhh58/domainnet`. Examples:
+## Quick start
 
 ```bash
-sbatch compare.sbatch
-sbatch compare_domainnet.sbatch
-sbatch --time=04:00:00 fed.sbatch --method fedlora
-sbatch --time=04:00:00 fed.sbatch --method fedlora --prune loraprune --ratio 0.3
-sbatch --time=04:00:00 fed.sbatch --method fedra --momentum 0
+pip install torch torchvision timm pillow
+python test_my_lora.py                                    # LoRA checks
+python compare.py --quick --method slimllm --ratio 0.5    # short CPU smoke test, fake data
+python train.py --download-only                           # CIFAR-100 and ViT weights
+python compare.py --method lora
+python compare.py --method loraprune --ratio 0.5
 ```
+
+DomainNet runs need the dataset in the folder layout described at the top of `domainnet.py`:
+
+```bash
+python fed.py --method fedlora --prune loraprune --ratio 0.3 --data /path/to/domainnet
+```
+
+The `.sbatch` files are the Slurm scripts used on NAU's Monsoon cluster. Edit the environment and data paths before reuse.
 
 ## Server-side Taylor score (in progress)
 
@@ -56,3 +75,13 @@ Square per client before averaging; divide by each client's step count; after th
 2. 30% federated cut on DomainNet with the server score (compare: client LoRAPrune 78.89, magnitude 67.76).
 3. Repeat with 8-bit uploads (9.74 MB to 2.44 MB per client per round, calculated).
 4. Three seeds for every DomainNet number.
+
+## References
+
+- LoRA: Hu et al., https://arxiv.org/abs/2106.09685
+- LoRAPrune: Zhang et al., https://aclanthology.org/2024.findings-acl.178/
+- SlimLLM: Guo et al., https://proceedings.mlr.press/v267/guo25a.html
+- FedRA: Su et al., https://arxiv.org/abs/2311.11227
+- DomainNet: Peng et al., https://arxiv.org/abs/1812.01754
+- ViT: Dosovitskiy et al., https://arxiv.org/abs/2010.11929
+- timm (model code and pretrained weights): https://github.com/huggingface/pytorch-image-models
